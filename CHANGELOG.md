@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-11
+
+### Changed
+
+- Refined the chat header, model indicator, empty-state suggestions, message layout, and composer for a clearer visual hierarchy.
+- Moved assistant reply actions below the content so controls no longer cover the response.
+- Compact context and request status into a single footer summary, with improved reference chips and generating feedback.
+- Improve narrow-sidebar spacing and controls, including a dedicated 320px layout.
+- Preserve Obsidian theme colors, keyboard focus indicators, touch access, and reduced-motion preferences.
+
 ## [1.4.0] - 2026-11-10
 
 ### Added
@@ -80,7 +90,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release: sidebar chat view with LLM API integration, active note as default context, streaming replies with stop support
 
-[Unreleased]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.4.0...HEAD
+[Unreleased]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.4.1...HEAD
+[1.4.1]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.4.0...1.4.1
 [1.4.0]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.3.1...1.4.0
 [1.3.1]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.3.0...1.3.1
 [1.3.0]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.2.1...1.3.0

@@ -205,9 +205,9 @@ export class ChatView extends ItemView {
 
 		const actions = header.createDiv({ cls: "llm-chat-actions" });
 		this.iconButton(actions, "copy", t("copyConversation"), () => void this.copyConversation());
-		this.iconButton(actions, "plus", t("newChat"), () =>
+		this.iconButton(actions, "square-pen", t("newChat"), () =>
 			this.startNewChat()
-		);
+		).addClass("llm-chat-new-chat");
 		this.iconButton(actions, "settings", t("settings"), () => {
 			this.openSettings();
 		});
@@ -218,8 +218,11 @@ export class ChatView extends ItemView {
 		});
 
 		const footer = container.createDiv({ cls: "llm-chat-footer" });
-		this.statusEl = footer.createDiv({ cls: "llm-chat-status", text: t("ready"), attr: { role: "status", "aria-live": "polite" } });
-		this.contextEl = footer.createDiv({ cls: "llm-chat-context" });
+		const statusBar = footer.createDiv({ cls: "llm-chat-status-bar" });
+		const statusIndicator = statusBar.createSpan({ cls: "llm-chat-status-indicator", attr: { "aria-hidden": "true" } });
+		setIcon(statusIndicator, "sparkles");
+		this.statusEl = statusBar.createDiv({ cls: "llm-chat-status", text: t("ready"), attr: { role: "status", "aria-live": "polite" } });
+		this.contextEl = statusBar.createDiv({ cls: "llm-chat-context" });
 		this.contextEl.title = t("contextPrivacy");
 
 		const inputRow = footer.createDiv({ cls: "llm-chat-input-row" });
@@ -415,10 +418,10 @@ export class ChatView extends ItemView {
 		(
 			["suggestion1", "suggestion2", "suggestion3"] as const
 		).forEach((key) => {
-			const chip = chips.createEl("button", {
-				cls: "llm-chat-chip",
-				text: t(key),
-			});
+			const chip = chips.createEl("button", { cls: "llm-chat-chip" });
+			chip.createSpan({ cls: "llm-chat-chip-label", text: t(key) });
+			const arrow = chip.createSpan({ cls: "llm-chat-chip-arrow", attr: { "aria-hidden": "true" } });
+			setIcon(arrow, "arrow-up-right");
 			chip.addEventListener("click", () => {
 				this.inputEl.value = t(key);
 				this.inputEl.focus();
@@ -507,6 +510,8 @@ export class ChatView extends ItemView {
 		this.sendBtn.disabled = busy || !this.inputEl.value.trim();
 		this.stopBtn.toggleClass("is-hidden", !busy);
 		this.sendBtn.toggleClass("is-hidden", busy);
+		this.statusEl.toggleClass("is-busy", busy);
+		this.statusEl.parentElement?.toggleClass("is-busy", busy);
 		this.statusEl.setText(t(busy ? "generating" : "ready"));
 	}
 

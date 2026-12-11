@@ -953,10 +953,10 @@ var ChatView = class extends import_obsidian5.ItemView {
     this.iconButton(actions, "copy", t("copyConversation"), () => void this.copyConversation());
     this.iconButton(
       actions,
-      "plus",
+      "square-pen",
       t("newChat"),
       () => this.startNewChat()
-    );
+    ).addClass("llm-chat-new-chat");
     this.iconButton(actions, "settings", t("settings"), () => {
       this.openSettings();
     });
@@ -965,8 +965,11 @@ var ChatView = class extends import_obsidian5.ItemView {
       this.autoScroll = this.isNearBottom();
     });
     const footer = container.createDiv({ cls: "llm-chat-footer" });
-    this.statusEl = footer.createDiv({ cls: "llm-chat-status", text: t("ready"), attr: { role: "status", "aria-live": "polite" } });
-    this.contextEl = footer.createDiv({ cls: "llm-chat-context" });
+    const statusBar = footer.createDiv({ cls: "llm-chat-status-bar" });
+    const statusIndicator = statusBar.createSpan({ cls: "llm-chat-status-indicator", attr: { "aria-hidden": "true" } });
+    (0, import_obsidian5.setIcon)(statusIndicator, "sparkles");
+    this.statusEl = statusBar.createDiv({ cls: "llm-chat-status", text: t("ready"), attr: { role: "status", "aria-live": "polite" } });
+    this.contextEl = statusBar.createDiv({ cls: "llm-chat-context" });
     this.contextEl.title = t("contextPrivacy");
     const inputRow = footer.createDiv({ cls: "llm-chat-input-row" });
     this.chipsRow = inputRow.createDiv({ cls: "llm-chat-chips-row" });
@@ -1143,10 +1146,10 @@ var ChatView = class extends import_obsidian5.ItemView {
     }
     const chips = wrap.createDiv({ cls: "llm-chat-chips" });
     ["suggestion1", "suggestion2", "suggestion3"].forEach((key) => {
-      const chip = chips.createEl("button", {
-        cls: "llm-chat-chip",
-        text: t(key)
-      });
+      const chip = chips.createEl("button", { cls: "llm-chat-chip" });
+      chip.createSpan({ cls: "llm-chat-chip-label", text: t(key) });
+      const arrow = chip.createSpan({ cls: "llm-chat-chip-arrow", attr: { "aria-hidden": "true" } });
+      (0, import_obsidian5.setIcon)(arrow, "arrow-up-right");
       chip.addEventListener("click", () => {
         this.inputEl.value = t(key);
         this.inputEl.focus();
@@ -1227,9 +1230,12 @@ var ChatView = class extends import_obsidian5.ItemView {
     this.regenerateButtons = [];
   }
   setBusy(busy) {
+    var _a;
     this.sendBtn.disabled = busy || !this.inputEl.value.trim();
     this.stopBtn.toggleClass("is-hidden", !busy);
     this.sendBtn.toggleClass("is-hidden", busy);
+    this.statusEl.toggleClass("is-busy", busy);
+    (_a = this.statusEl.parentElement) == null ? void 0 : _a.toggleClass("is-busy", busy);
     this.statusEl.setText(t(busy ? "generating" : "ready"));
   }
   // ---------- Messaging ----------
