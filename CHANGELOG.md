@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-28
+
+### Changed
+
+- Renamed Ask Your Notes to NoteMind and updated its icon. The plugin ID and settings folder remain `ask-your-notes`.
+
+### Fixed
+
+- Follow the most recently active Markdown editor when the sidebar has focus. Send only earlier exchanges with the same note references, while keeping the full conversation visible.
+
 ## [1.4.1] - 2026-12-11
 
 ### Changed
@@ -90,7 +100,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release: sidebar chat view with LLM API integration, active note as default context, streaming replies with stop support
 
-[Unreleased]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.4.1...HEAD
+[Unreleased]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.4.2...HEAD
+[1.4.2]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.4.1...1.4.2
 [1.4.1]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.4.0...1.4.1
 [1.4.0]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.3.1...1.4.0
 [1.3.1]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.3.0...1.3.1

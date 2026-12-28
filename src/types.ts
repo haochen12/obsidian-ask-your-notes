@@ -23,6 +23,8 @@ export interface ChatMessage {
 	content: string;
 	/** Origin used to resolve relative links even after switching notes. */
 	sourcePath?: string;
+	/** All notes sent for this reply, in order. Older replies have no record. */
+	contextPaths?: string[];
 }
 
 export interface PluginData {

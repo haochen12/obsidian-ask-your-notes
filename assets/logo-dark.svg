@@ -1,7 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Ask Your Notes">
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="#292335"/>
-  <g transform="translate(99 81) scale(3.3)" fill="none" stroke="#C4B5FD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M28 12h32l20 20v36c0 8-6 14-14 14H52L32 94V82h-4c-8 0-14-6-14-14V26c0-8 6-14 14-14Z"/>
-  <path d="M60 12v14c0 4 2 6 6 6h14M30 44h30M30 58h20"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="NoteMind">
+  <defs>
+    <linearGradient id="tile" x2="0.8" y2="1">
+      <stop stop-color="#32294E"/>
+      <stop offset="1" stop-color="#18152A"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#tile)"/>
+  <g transform="translate(91 96) scale(3.3)" color="#D0BDFF">
+    <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M51 11H29C16 11 9 18 9 31v27c0 11 5 17 15 20v14l23-14h20c13 0 20-7 20-20V45"/>
+      <path stroke-width="9" d="M33 60V31l29 29V33"/>
+    </g>
+    <path fill="currentColor" stroke="none" d="M78 2c3 12 6 15 18 18-12 3-15 6-18 18-3-12-6-15-18-18C72 17 75 14 78 2Z"/>
   </g>
 </svg>

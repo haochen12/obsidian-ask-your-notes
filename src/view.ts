@@ -88,7 +88,6 @@ export class ChatView extends ItemView {
 		this.messages = this.plugin.settings.persistHistory
 			? [...this.plugin.history]
 			: [];
-		this.initContextView();
 		this.buildUI();
 		this.renderConversation();
 		await this.updateContextBar();
@@ -603,7 +602,9 @@ export class ChatView extends ItemView {
 				content: this.buildContextPrompt(context),
 			});
 		}
-		apiMessages.push(...this.messages.map(({ role, content }) => ({ role, content })));
+		const contextPaths = context?.map(info => info.path) ?? [];
+		apiMessages.push(...this.historyForContext(contextPaths));
+		apiMessages.push({ role: "user", content: last.content });
 
 		const { bubble, content } = this.createAssistantBubble();
 		bubble.addClass("llm-chat-streaming");
@@ -684,7 +685,7 @@ export class ChatView extends ItemView {
 				});
 			}
 			this.addRegenerateButton(bubble);
-			this.messages.push({ role: "assistant", content: full, sourcePath });
+			this.messages.push({ role: "assistant", content: full, sourcePath, contextPaths });
 			this.persist();
 		} else if (failed) {
 			content.empty();
@@ -707,6 +708,25 @@ export class ChatView extends ItemView {
 		this.busy = false;
 		this.setBusy(false);
 		if (controller.signal.aborted && !timedOut) this.statusEl.setText(t("stopped"));
+	}
+
+	private historyForContext(paths: string[]): ChatMessage[] {
+		const history: ChatMessage[] = [];
+		// Only replay complete turns. Legacy sourcePath identifies just the first
+		// note, so it cannot establish that all references match.
+		for (let i = 1; i < this.messages.length; i++) {
+			const question = this.messages[i - 1];
+			const reply = this.messages[i];
+			if (question.role !== "user" || reply.role !== "assistant") continue;
+			const previous = reply.contextPaths;
+			if (!previous || previous.length !== paths.length ||
+				!previous.every((path, index) => path === paths[index])) continue;
+			history.push(
+				{ role: "user", content: question.content },
+				{ role: "assistant", content: reply.content }
+			);
+		}
+		return history;
 	}
 
 	private async regenerate(): Promise<void> {
@@ -796,23 +816,13 @@ export class ChatView extends ItemView {
 
 	// ---------- Context ----------
 
-	private initContextView(): void {
-		const recent = this.app.workspace.getMostRecentLeaf();
-		if (recent && recent.view instanceof MarkdownView) {
-			this.lastMarkdownView = recent.view;
-			return;
-		}
-		for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
-			if (leaf.view instanceof MarkdownView && leaf.view.file) {
-				this.lastMarkdownView = leaf.view;
-				return;
-			}
-		}
-	}
-
 	private getContextView(): MarkdownView | null {
-		const active = this.app.workspace.getActiveViewOfType(MarkdownView);
-		if (active) {
+		const { workspace } = this.app;
+		// With focus in the sidebar, the most recent main editor can have
+		// changed since the last active-leaf-change event we observed.
+		const active = workspace.getActiveViewOfType(MarkdownView)
+			?? workspace.getMostRecentLeaf()?.view;
+		if (active instanceof MarkdownView) {
 			this.lastMarkdownView = active;
 			return active;
 		}
@@ -820,7 +830,7 @@ export class ChatView extends ItemView {
 		if (
 			last &&
 			last.file &&
-			this.app.workspace.getLeavesOfType("markdown").includes(last.leaf)
+			workspace.getLeavesOfType("markdown").some(leaf => leaf.view === last)
 		) {
 			return last;
 		}
@@ -835,20 +845,18 @@ export class ChatView extends ItemView {
 	private async collectContext(fresh = false): Promise<ContextInfo[] | null> {
 		const settings = this.plugin.settings;
 
+		const active = this.getContextView();
 		let paths: string[];
-		let autoSingle = false;
+		let selection = "";
 		if (this.manualMode) {
 			paths = [...this.refs];
 		} else {
-			if (!settings.includeActiveNote) return null;
-			const view = this.getContextView();
-			if (!view?.file) return null;
-			paths = [view.file.path];
-			autoSingle = true;
+			if (!settings.includeActiveNote || !active?.file) return null;
+			paths = [active.file.path];
+			if (settings.preferSelection) selection = active.editor.getSelection();
 		}
 		if (paths.length === 0) return null;
-		const selection = autoSingle && settings.preferSelection
-			? this.getContextView()?.editor.getSelection() ?? "" : "";
+		const isSelection = selection.trim().length > 0;
 
 		const infos: ContextInfo[] = [];
 		for (const path of paths) {
@@ -857,8 +865,8 @@ export class ChatView extends ItemView {
 
 			// Prefer the open editor buffer so unsaved edits are included.
 			let raw: string | undefined;
-			const active = this.getContextView();
-			if (active?.file?.path === path) raw = active.editor.getValue();
+			if (isSelection) raw = selection;
+			else if (active?.file?.path === path) raw = active.editor.getValue();
 			for (const leaf of raw === undefined ? this.app.workspace.getLeavesOfType("markdown") : []) {
 				const view = leaf.view;
 				if (view instanceof MarkdownView && view.file?.path === path) {
@@ -868,14 +876,6 @@ export class ChatView extends ItemView {
 			}
 			if (raw === undefined) {
 				raw = fresh ? await this.app.vault.read(file) : await this.app.vault.cachedRead(file);
-			}
-
-			let isSelection = false;
-			if (autoSingle && settings.preferSelection) {
-				if (selection.trim().length > 0) {
-					raw = selection;
-					isSelection = true;
-				}
 			}
 
 			if (!raw.trim()) continue;

@@ -1,11 +1,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg" />
-    <img src="assets/logo.svg" width="112" height="112" alt="Ask Your Notes: a folded note with a conversation tail" />
+    <img src="assets/logo.svg" width="112" height="112" alt="NoteMind: an N inside a chat bubble with a spark" />
   </picture>
 </p>
 
-<h1 align="center">Ask Your Notes</h1>
+<h1 align="center">NoteMind</h1>
 
 <p align="center">
   <strong>Read, question, and develop your notes without leaving Obsidian.</strong><br />
@@ -39,14 +39,14 @@ The plugin connects Obsidian to an OpenAI-compatible chat API. You supply the mo
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshot-dark.png" />
-  <img src="assets/screenshot.png" width="540" alt="Ask Your Notes sidebar showing a demo reading workflow, a Markdown table, reply actions, and the message input" />
+  <img src="assets/screenshot.png" width="540" alt="NoteMind sidebar showing a demo reading workflow, a Markdown table, reply actions, and the message input" />
 </picture>
 
 Captured in Obsidian using a demo conversation, with no private notes or API requests. The preview follows your light or dark mode; appearance varies by theme.
 
 ## Installation
 
-In Obsidian, open **Settings → Community plugins → Browse**, search for **Ask Your Notes**, then install and enable it. Existing users can check for updates under **Community plugins**.
+In Obsidian, open **Settings → Community plugins → Browse**, search for **NoteMind** (formerly **Ask Your Notes**), then install and enable it. Existing users can check for updates under **Community plugins**.
 
 Alternatively, use BRAT or install a release manually.
 
@@ -54,21 +54,21 @@ Alternatively, use BRAT or install a release manually.
 
 1. Install and enable [BRAT](https://github.com/TfTHacker/obsidian42-brat).
 2. Choose **Add a beta plugin** and enter `Howzits/obsidian-ask-your-notes`.
-3. Enable **Ask Your Notes** under **Settings → Community plugins** if needed.
+3. Enable **NoteMind** under **Settings → Community plugins** if needed.
 
 ### Manual installation
 
 1. Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/Howzits/obsidian-ask-your-notes/releases/latest).
 2. Create `<vault>/.obsidian/plugins/ask-your-notes/` and place all three files there.
-3. Reload Obsidian and enable **Ask Your Notes** under **Settings → Community plugins**.
+3. Reload Obsidian and enable **NoteMind** under **Settings → Community plugins**.
 
 Use the release attachments, rather than GitHub's source-code ZIP. To build from source, see [Development](#development).
 
 ## Quick start
 
-1. Open **Settings → Ask Your Notes** and choose a provider.
+1. Open **Settings → NoteMind** and choose a provider.
 2. Enter its API key if required, confirm the endpoint and model, and select **Test connection**. The test sends a small request and may consume API quota.
-3. Open a Markdown note, then open **Ask Your Notes** from the ribbon icon or command palette.
+3. Open a Markdown note, then open **NoteMind** from the ribbon icon or command palette.
 4. Check the references above the input. Ask “Summarize this note in five points,” then press `Enter`.
 
 For Ollama, start the local service and install a model first. Use a model name available on that service. `localhost` refers to the device running Obsidian.
@@ -100,7 +100,7 @@ Context is refreshed before every send and regeneration: open editors supply the
 
 Select a reference name to open its note, use its remove button to detach it, or use the reset arrow to restore automatic mode. Turning off **Use the active note as context** stops automatic attachment; explicit references still apply.
 
-Each request also includes previous chat messages. Switching notes or removing references does not erase those messages. Start a **New chat** when changing topics or when you need a fresh conversation.
+The sidebar keeps the full conversation. Sending or regenerating a reply includes only earlier exchanges with the same note paths in the same order. Switch from A to B to ask about B alone, then return to A to continue that discussion. Changing the selection within a note keeps its history. Requests without notes use only earlier exchanges without notes. Older messages without a complete reference list remain visible but are excluded from requests.
 
 **Max context characters** defaults to 30,000 characters **per note**. Truncation is marked in the context bar. Many references or a long conversation can still exceed a model's context window.
 
@@ -123,7 +123,7 @@ Desktop supports streaming replies. Mobile uses non-streaming requests. Stopping
 
 ## Privacy and data
 
-- **Sent to the configured endpoint:** your question, earlier chat messages, system instructions, and attached note content or selection. If supplied, the API key is sent there as an authorization header.
+- **Sent to the configured endpoint:** your question, previous exchanges with matching references, system instructions, and attached note content or selection. If supplied, the API key is sent there as an authorization header.
 - **Stored locally:** settings and the API key are saved as plain text in `<vault>/.obsidian/plugins/ask-your-notes/data.json`. With history enabled, this file also stores the last conversation, capped at 200 saved messages.
 - **History controls:** disabling persistence clears saved history while keeping the current conversation in memory. **New chat** clears the conversation; there is no conversation archive.
 - **Sync and Git:** exclude `data.json` from shared backups, sync, and version control if you do not want credentials and chat history copied. The plugin does not encrypt this file.
@@ -139,7 +139,7 @@ Answers and generated note links can be inaccurate. Check the source before rely
 | Wrong note is attached | Review the references above the input. Remove them or reset automatic following. |
 | Only part of a note is used | Clear the editor selection or disable selection preference. Check the per-note character limit. |
 | Request fails or times out | Check the provider and retry. Generation times out after two minutes. Reduce references or start a new chat for context-limit errors. |
-| An old topic affects a new question | Start a new chat; earlier messages remain when you switch notes. |
+| An old topic affects a new question | Reset manual `@` references to follow the active note. Start a new chat to clear earlier exchanges on the same note. |
 
 For [bug reports](https://github.com/Howzits/obsidian-ask-your-notes/issues), include the Obsidian and plugin versions, platform, provider/model, reproduction steps, and error message. Remove API keys and private note content.
 

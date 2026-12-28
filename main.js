@@ -31,13 +31,13 @@ var import_obsidian6 = require("obsidian");
 var import_obsidian = require("obsidian");
 
 // assets/logo-mark.svg
-var logo_mark_default = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">\n  <path d="M28 12h32l20 20v36c0 8-6 14-14 14H52L32 94V82h-4c-8 0-14-6-14-14V26c0-8 6-14 14-14Z"/>\n  <path d="M60 12v14c0 4 2 6 6 6h14M30 44h30M30 58h20"/>\n</svg>\n';
+var logo_mark_default = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">\n  <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">\n    <path d="M51 11H29C16 11 9 18 9 31v27c0 11 5 17 15 20v14l23-14h20c13 0 20-7 20-20V45"/>\n    <path stroke-width="9" d="M33 60V31l29 29V33"/>\n  </g>\n  <path fill="currentColor" stroke="none" d="M78 2c3 12 6 15 18 18-12 3-15 6-18 18-3-12-6-15-18-18C72 17 75 14 78 2Z"/>\n</svg>\n';
 
 // src/brand.ts
 var BRAND_ICON = "ask-your-notes-logo";
 function registerBrandIcon() {
   const content = logo_mark_default.replace(/<svg\b[^>]*>|<\/svg>/g, "").trim();
-  (0, import_obsidian.addIcon)(BRAND_ICON, `<g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${content}</g>`);
+  (0, import_obsidian.addIcon)(BRAND_ICON, content);
 }
 
 // src/i18n.ts
@@ -59,10 +59,10 @@ var en = {
   truncated: " \xB7 truncated to {chars} chars",
   contextReadFailed: "Unable to read a referenced note. Check that it still exists and try again.",
   requestTimeout: "The request timed out. Check your connection and try again.",
-  contextPrivacy: "Selected note content is sent to the configured provider. Earlier messages remain in this conversation when you switch notes.",
-  openChat: "Open Ask Your Notes",
+  contextPrivacy: "The provider receives the current note content or selection and prior exchanges with the same references. Other messages remain visible here.",
+  openChat: "Open NoteMind",
   newChat: "New chat",
-  viewTitle: "Ask Your Notes",
+  viewTitle: "NoteMind",
   settings: "Settings",
   modelUnset: "No model set",
   placeholder: "Ask a question\u2026 @ to add notes",
@@ -93,7 +93,7 @@ var en = {
   suggestion1: "Summarize this note",
   suggestion2: "What are the key takeaways?",
   suggestion3: "Turn this note into an outline",
-  settingsTitle: "Ask Your Notes",
+  settingsTitle: "NoteMind",
   provider: "Provider",
   providerDesc: "Pick a preset or Custom. Switching providers clears the API key; enter the key for the new provider.",
   apiEndpoint: "API endpoint",
@@ -156,10 +156,10 @@ var zh = {
   truncated: " \xB7 \u5DF2\u622A\u65AD\u81F3 {chars} \u5B57\u7B26",
   contextReadFailed: "\u65E0\u6CD5\u8BFB\u53D6\u5F15\u7528\u7B14\u8BB0\uFF0C\u8BF7\u68C0\u67E5\u7B14\u8BB0\u662F\u5426\u4ECD\u7136\u5B58\u5728\u540E\u91CD\u8BD5\u3002",
   requestTimeout: "\u8BF7\u6C42\u8D85\u65F6\uFF0C\u8BF7\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5\u3002",
-  contextPrivacy: "\u5F15\u7528\u5185\u5BB9\u4F1A\u53D1\u9001\u7ED9\u5DF2\u914D\u7F6E\u7684\u670D\u52A1\u5546\u3002\u5207\u6362\u7B14\u8BB0\u540E\uFF0C\u672C\u6B21\u5BF9\u8BDD\u7684\u5386\u53F2\u6D88\u606F\u4ECD\u4F1A\u4FDD\u7559\u3002",
-  openChat: "\u6253\u5F00 Ask Your Notes",
+  contextPrivacy: "\u670D\u52A1\u5546\u4F1A\u6536\u5230\u672C\u6B21\u5F15\u7528\u7684\u5185\u5BB9\u548C\u5F15\u7528\u5217\u8868\u76F8\u540C\u7684\u5386\u53F2\u95EE\u7B54\u3002\u5176\u4ED6\u6D88\u606F\u4ECD\u53EF\u5728\u8FD9\u91CC\u67E5\u770B\u3002",
+  openChat: "\u6253\u5F00 NoteMind",
   newChat: "\u65B0\u5EFA\u5BF9\u8BDD",
-  viewTitle: "Ask Your Notes",
+  viewTitle: "NoteMind",
   settings: "\u8BBE\u7F6E",
   modelUnset: "\u672A\u8BBE\u7F6E\u6A21\u578B",
   placeholder: "\u8F93\u5165\u95EE\u9898\uFF0C@ \u5F15\u7528\u7B14\u8BB0\u2026",
@@ -190,7 +190,7 @@ var zh = {
   suggestion1: "\u603B\u7ED3\u8FD9\u7BC7\u7B14\u8BB0",
   suggestion2: "\u63D0\u53D6\u5173\u952E\u8981\u70B9",
   suggestion3: "\u628A\u8FD9\u7BC7\u7B14\u8BB0\u6574\u7406\u6210\u5927\u7EB2",
-  settingsTitle: "Ask Your Notes \u8BBE\u7F6E",
+  settingsTitle: "NoteMind \u8BBE\u7F6E",
   provider: "\u670D\u52A1\u5546",
   providerDesc: "\u9009\u62E9\u9884\u8BBE\u670D\u52A1\u5546\uFF0C\u6216\u9009\u300C\u81EA\u5B9A\u4E49\u300D\u624B\u52A8\u586B\u5199\u3002\u5207\u6362\u670D\u52A1\u5546\u4F1A\u6E05\u7A7A API Key\uFF0C\u8BF7\u586B\u5199\u5BF9\u5E94\u7684\u65B0\u5BC6\u94A5\u3002",
   apiEndpoint: "API \u5730\u5740",
@@ -842,7 +842,6 @@ var ChatView = class extends import_obsidian5.ItemView {
   }
   async onOpen() {
     this.messages = this.plugin.settings.persistHistory ? [...this.plugin.history] : [];
-    this.initContextView();
     this.buildUI();
     this.renderConversation();
     await this.updateContextBar();
@@ -1265,7 +1264,7 @@ var ChatView = class extends import_obsidian5.ItemView {
     await this.runCompletion();
   }
   async runCompletion() {
-    var _a, _b;
+    var _a, _b, _c;
     const last = this.messages[this.messages.length - 1];
     if (this.busy || !last || last.role !== "user") return;
     const settings = { ...this.plugin.settings };
@@ -1314,7 +1313,9 @@ var ChatView = class extends import_obsidian5.ItemView {
         content: this.buildContextPrompt(context)
       });
     }
-    apiMessages.push(...this.messages.map(({ role, content: content2 }) => ({ role, content: content2 })));
+    const contextPaths = (_a = context == null ? void 0 : context.map((info) => info.path)) != null ? _a : [];
+    apiMessages.push(...this.historyForContext(contextPaths));
+    apiMessages.push({ role: "user", content: last.content });
     const { bubble, content } = this.createAssistantBubble();
     bubble.addClass("llm-chat-streaming");
     content.setText("");
@@ -1379,7 +1380,7 @@ var ChatView = class extends import_obsidian5.ItemView {
       return;
     }
     if (full) {
-      const sourcePath = (_b = (_a = context == null ? void 0 : context[0]) == null ? void 0 : _a.path) != null ? _b : "";
+      const sourcePath = (_c = (_b = context == null ? void 0 : context[0]) == null ? void 0 : _b.path) != null ? _c : "";
       await this.renderMarkdown(content, full, sourcePath);
       if (session !== this.sessionId) return;
       this.setBubbleText(bubble, full);
@@ -1390,7 +1391,7 @@ var ChatView = class extends import_obsidian5.ItemView {
         });
       }
       this.addRegenerateButton(bubble);
-      this.messages.push({ role: "assistant", content: full, sourcePath });
+      this.messages.push({ role: "assistant", content: full, sourcePath, contextPaths });
       this.persist();
     } else if (failed) {
       content.empty();
@@ -1412,6 +1413,21 @@ var ChatView = class extends import_obsidian5.ItemView {
     this.busy = false;
     this.setBusy(false);
     if (controller.signal.aborted && !timedOut) this.statusEl.setText(t("stopped"));
+  }
+  historyForContext(paths) {
+    const history = [];
+    for (let i = 1; i < this.messages.length; i++) {
+      const question = this.messages[i - 1];
+      const reply = this.messages[i];
+      if (question.role !== "user" || reply.role !== "assistant") continue;
+      const previous = reply.contextPaths;
+      if (!previous || previous.length !== paths.length || !previous.every((path, index) => path === paths[index])) continue;
+      history.push(
+        { role: "user", content: question.content },
+        { role: "assistant", content: reply.content }
+      );
+    }
+    return history;
   }
   async regenerate() {
     if (this.busy) return;
@@ -1499,27 +1515,16 @@ ${this.streamingText}`);
     new import_obsidian5.Notice(t("noteReplaced"));
   }
   // ---------- Context ----------
-  initContextView() {
-    const recent = this.app.workspace.getMostRecentLeaf();
-    if (recent && recent.view instanceof import_obsidian5.MarkdownView) {
-      this.lastMarkdownView = recent.view;
-      return;
-    }
-    for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
-      if (leaf.view instanceof import_obsidian5.MarkdownView && leaf.view.file) {
-        this.lastMarkdownView = leaf.view;
-        return;
-      }
-    }
-  }
   getContextView() {
-    const active = this.app.workspace.getActiveViewOfType(import_obsidian5.MarkdownView);
-    if (active) {
+    var _a, _b;
+    const { workspace } = this.app;
+    const active = (_b = workspace.getActiveViewOfType(import_obsidian5.MarkdownView)) != null ? _b : (_a = workspace.getMostRecentLeaf()) == null ? void 0 : _a.view;
+    if (active instanceof import_obsidian5.MarkdownView) {
       this.lastMarkdownView = active;
       return active;
     }
     const last = this.lastMarkdownView;
-    if (last && last.file && this.app.workspace.getLeavesOfType("markdown").includes(last.leaf)) {
+    if (last && last.file && workspace.getLeavesOfType("markdown").some((leaf) => leaf.view === last)) {
       return last;
     }
     return null;
@@ -1530,44 +1535,36 @@ ${this.streamingText}`);
    * manual mode exactly the @-referenced notes are used.
    */
   async collectContext(fresh = false) {
-    var _a, _b, _c, _d;
+    var _a, _b;
     const settings = this.plugin.settings;
+    const active = this.getContextView();
     let paths;
-    let autoSingle = false;
+    let selection = "";
     if (this.manualMode) {
       paths = [...this.refs];
     } else {
-      if (!settings.includeActiveNote) return null;
-      const view = this.getContextView();
-      if (!(view == null ? void 0 : view.file)) return null;
-      paths = [view.file.path];
-      autoSingle = true;
+      if (!settings.includeActiveNote || !(active == null ? void 0 : active.file)) return null;
+      paths = [active.file.path];
+      if (settings.preferSelection) selection = active.editor.getSelection();
     }
     if (paths.length === 0) return null;
-    const selection = autoSingle && settings.preferSelection ? (_b = (_a = this.getContextView()) == null ? void 0 : _a.editor.getSelection()) != null ? _b : "" : "";
+    const isSelection = selection.trim().length > 0;
     const infos = [];
     for (const path of paths) {
       const file = this.app.vault.getAbstractFileByPath(path);
       if (!(file instanceof import_obsidian5.TFile)) throw new Error(`Missing note: ${path}`);
       let raw;
-      const active = this.getContextView();
-      if (((_c = active == null ? void 0 : active.file) == null ? void 0 : _c.path) === path) raw = active.editor.getValue();
+      if (isSelection) raw = selection;
+      else if (((_a = active == null ? void 0 : active.file) == null ? void 0 : _a.path) === path) raw = active.editor.getValue();
       for (const leaf of raw === void 0 ? this.app.workspace.getLeavesOfType("markdown") : []) {
         const view = leaf.view;
-        if (view instanceof import_obsidian5.MarkdownView && ((_d = view.file) == null ? void 0 : _d.path) === path) {
+        if (view instanceof import_obsidian5.MarkdownView && ((_b = view.file) == null ? void 0 : _b.path) === path) {
           raw = view.editor.getValue();
           break;
         }
       }
       if (raw === void 0) {
         raw = fresh ? await this.app.vault.read(file) : await this.app.vault.cachedRead(file);
-      }
-      let isSelection = false;
-      if (autoSingle && settings.preferSelection) {
-        if (selection.trim().length > 0) {
-          raw = selection;
-          isSelection = true;
-        }
       }
       if (!raw.trim()) continue;
       infos.push({

@@ -1,8 +1,7 @@
-# Ask Your Notes identity
+# NoteMind identity
 
-The mark combines a folded note with a conversation tail. It is drawn as two
-paths, without text, external fonts, filters, or raster elements, so the same
-geometry works in a small Obsidian toolbar icon and a project avatar.
+The mark combines the initial N, a chat bubble and a four-point spark.
+The same three paths work in the Obsidian toolbar and the project avatar.
 
 | File | Use |
 | --- | --- |

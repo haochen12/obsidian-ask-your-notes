@@ -107,7 +107,7 @@ function fixture() {
   const editor = new MarkdownView();
   editor.file = file; editor.editor = { getValue: () => 'unsaved text', getSelection: () => '' };
   const leaf = { view: editor }; editor.leaf = leaf;
-  const app = { workspace: { getActiveViewOfType: () => editor, getLeavesOfType: () => [leaf] },
+  const app = { workspace: { getActiveViewOfType: () => editor, getMostRecentLeaf: () => null, getLeavesOfType: () => [leaf] },
     vault: { getAbstractFileByPath: () => file, cachedRead: async () => 'old disk text', getMarkdownFiles: () => [file] } };
   const view = new ChatView({ app }, plugin);
   view.buildUI(); view.renderConversation();
@@ -220,6 +220,98 @@ test('settings expose all 15 searchable rows in four native groups', () => {
   assert.equal(rows.length, 15);
   assert.equal(new Set(rows.map(row => row.name)).size, 15);
   assert.ok(rows.every(row => typeof row.render === 'function' && row.name.length > 0));
+});
+
+function captureChats(f) {
+  const chats = [];
+  f.obsidian.requestUrl = async request => {
+    const { messages } = JSON.parse(request.body);
+    chats.push(messages);
+    return { status: 200, json: { choices: [{ message: { content: 'answer ' + chats.length } }] } };
+  };
+  return async question => {
+    if (question === undefined) {
+      await f.view.regenerate();
+    } else {
+      f.view.inputEl.value = question;
+      await f.view.send();
+    }
+    return chats.at(-1);
+  };
+}
+
+test('sidebar follows the most recent markdown leaf even when the previous editor stays open', async t => {
+  const f = fixture(), ask = captureChats(f);
+  t.after(() => f.dom.window.close());
+  await ask('first question');
+  const next = new f.obsidian.MarkdownView();
+  next.file = new f.obsidian.TFile('other/note.md');
+  next.editor = { getValue: () => 'second unsaved text', getSelection: () => '' };
+  next.leaf = { view: next };
+  f.app.workspace.getActiveViewOfType = () => null;
+  f.app.workspace.getMostRecentLeaf = () => next.leaf;
+  f.app.workspace.getLeavesOfType = () => [f.editor.leaf, next.leaf];
+  f.app.vault.getAbstractFileByPath = path => path === next.file.path ? next.file : f.file;
+  const messages = await ask('summarize this');
+  assert.ok(messages.some(m => m.content.includes('other/note.md') && m.content.includes('second unsaved text')));
+  assert.deepEqual(messages.filter(m => m.role !== 'system'), [{ role: 'user', content: 'summarize this' }]);
+});
+
+test('switching notes isolates requests but preserves follow-ups and visible history across reloads', async t => {
+  const f = fixture(), ask = captureChats(f);
+  t.after(() => f.dom.window.close());
+  await ask('A question');
+  f.editor.file = new f.obsidian.TFile('B.md');
+  f.app.vault.getAbstractFileByPath = () => f.editor.file;
+  f.editor.editor.getValue = () => 'B body';
+  const b = await ask('B question');
+  assert.deepEqual(b.filter(m => m.role !== 'system'), [{ role: 'user', content: 'B question' }]);
+  assert.equal(f.view.messagesEl.querySelectorAll('.llm-chat-msg').length, 4);
+  f.view.messages = JSON.parse(JSON.stringify(f.plugin.history));
+  f.editor.file = f.file;
+  const a = await ask('A follow-up');
+  assert.deepEqual(a.filter(m => m.role !== 'system'), [
+    { role: 'user', content: 'A question' }, { role: 'assistant', content: 'answer 1' },
+    { role: 'user', content: 'A follow-up' }
+  ]);
+  assert.equal(f.plugin.history.length, 6);
+});
+
+test('regenerating after switching notes repeats only the last question with the new selection', async t => {
+  const f = fixture(), ask = captureChats(f);
+  t.after(() => f.dom.window.close());
+  await ask('first note topic');
+  await ask('summarize this');
+  f.editor.file = new f.obsidian.TFile('B.md');
+  f.app.vault.getAbstractFileByPath = () => f.editor.file;
+  f.editor.editor.getSelection = () => 'selected in B';
+  const regenerated = await ask();
+  assert.ok(regenerated.some(m => m.content.includes('B.md') && m.content.includes('selected in B')));
+  assert.deepEqual(regenerated.filter(m => m.role !== 'system'), [{ role: 'user', content: 'summarize this' }]);
+  const next = await ask('more');
+  assert.deepEqual(next.filter(m => m.role !== 'system').map(m => m.content), ['summarize this', 'answer 3', 'more']);
+});
+
+test('legacy messages, extra references and removed references cannot leak into follow-ups', async t => {
+  const f = fixture(), ask = captureChats(f);
+  t.after(() => f.dom.window.close());
+  f.view.messages = [{ role: 'user', content: 'legacy' },
+    { role: 'assistant', content: 'unknown sources', sourcePath: f.file.path }];
+  const single = await ask('one note');
+  assert.deepEqual(single.filter(m => m.role !== 'system').map(m => m.content), ['one note']);
+  const other = new f.obsidian.TFile('extra.md');
+  f.app.vault.getAbstractFileByPath = path => path === other.path ? other : f.file;
+  f.app.vault.read = async () => 'extra text';
+  f.view.addRef(f.file);
+  f.view.addRef(other);
+  const multi = await ask('compare');
+  assert.deepEqual(multi.filter(m => m.role !== 'system').map(m => m.content), ['compare']);
+  f.view.removeRef(other.path);
+  const back = await ask('one again');
+  assert.deepEqual(back.filter(m => m.role !== 'system').map(m => m.content), ['one note', 'answer 1', 'one again']);
+  f.view.removeRef(f.file.path);
+  const none = await ask('no notes');
+  assert.deepEqual(none.filter(m => m.role !== 'system').map(m => m.content), ['no notes']);
 });
 
 test('every new request uses the latest unsaved note contents', async () => {
