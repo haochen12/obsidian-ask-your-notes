@@ -100,13 +100,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release: sidebar chat view with LLM API integration, active note as default context, streaming replies with stop support
 
-[Unreleased]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.4.2...HEAD
-[1.4.2]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.4.1...1.4.2
-[1.4.1]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.4.0...1.4.1
-[1.4.0]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.3.1...1.4.0
-[1.3.1]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.3.0...1.3.1
-[1.3.0]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.2.1...1.3.0
-[1.2.1]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.2.0...1.2.1
-[1.2.0]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.1.0...1.2.0
-[1.1.0]: https://github.com/Howzits/obsidian-ask-your-notes/compare/1.0.0...1.1.0
-[1.0.0]: https://github.com/Howzits/obsidian-ask-your-notes/releases/tag/1.0.0
+[Unreleased]: https://github.com/haochen12/obsidian-ask-your-notes/compare/1.4.2...HEAD
+[1.4.2]: https://github.com/haochen12/obsidian-ask-your-notes/compare/1.4.1...1.4.2
+[1.4.1]: https://github.com/haochen12/obsidian-ask-your-notes/compare/1.4.0...1.4.1
+[1.4.0]: https://github.com/haochen12/obsidian-ask-your-notes/compare/1.3.1...1.4.0
+[1.3.1]: https://github.com/haochen12/obsidian-ask-your-notes/compare/1.3.0...1.3.1
+[1.3.0]: https://github.com/haochen12/obsidian-ask-your-notes/compare/1.2.1...1.3.0
+[1.2.1]: https://github.com/haochen12/obsidian-ask-your-notes/compare/1.2.0...1.2.1
+[1.2.0]: https://github.com/haochen12/obsidian-ask-your-notes/compare/1.1.0...1.2.0
+[1.1.0]: https://github.com/haochen12/obsidian-ask-your-notes/compare/1.0.0...1.1.0
+[1.0.0]: https://github.com/haochen12/obsidian-ask-your-notes/releases/tag/1.0.0

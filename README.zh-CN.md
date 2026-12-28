@@ -1,14 +1,35 @@
-# NoteMind
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg" />
+    <img src="assets/logo.svg" width="88" height="88" alt="NoteMind" />
+  </picture>
+</p>
 
-[English](README.md) · [下载版本](https://github.com/Howzits/obsidian-ask-your-notes/releases/latest) · [反馈问题](https://github.com/Howzits/obsidian-ask-your-notes/issues)
+<h1 align="center">NoteMind</h1>
 
-**在 Obsidian 里阅读、追问和整理笔记。**
+<p align="center">
+  <strong>在 Obsidian 里和笔记对话。</strong><br />
+  选中一段文字提问，对比多篇笔记，再把有用的回答插回原文。
+</p>
 
-将当前笔记、一段选中文字，或几篇参考笔记带入侧栏对话，用来总结内容、解释概念、比较观点和整理大纲。发送前，可以在输入框上方查看和移除引用。
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="https://github.com/haochen12/obsidian-ask-your-notes/releases/latest">下载版本</a> ·
+  <a href="#开始使用">开始使用</a> ·
+  <a href="#隐私与数据">隐私与数据</a> ·
+  <a href="https://github.com/haochen12/obsidian-ask-your-notes/issues">反馈问题</a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshot-zh-dark.png" />
+  <img src="assets/screenshot-zh.png" width="1040" alt="Obsidian 左侧打开图书馆庭院的观察笔记，右侧 NoteMind 引用两篇笔记，用表格对比上午和下午的座位使用情况" />
+</picture>
+
+*图中是 NoteMind 1.4.2 的实际界面。示例用 `@` 引用两篇观察笔记，对比庭院里上午和下午的座位使用情况。笔记和回复均为演示内容，截图时没有调用模型。*
 
 插件提供聊天界面，你需要自行配置模型服务。内置 DeepSeek、OpenAI、OpenRouter 和 Ollama 预设，也支持自定义 OpenAI 兼容接口。插件不会自动检索或索引整个知识库。
 
-> 本文介绍当前源码的功能。已安装版本支持哪些功能，请以对应的[发布说明](https://github.com/Howzits/obsidian-ask-your-notes/releases)为准。
+> 本文介绍当前源码的功能。已安装版本支持哪些功能，请以对应的[发布说明](https://github.com/haochen12/obsidian-ask-your-notes/releases)为准。
 
 ## 主要功能
 
@@ -17,16 +38,7 @@
 - **将回复用于写作**：支持 Markdown、表格、代码和公式；可复制回复、插入编辑器当前选区或光标处，或重新生成最近一条回复。
 - **清楚的请求状态**：显示读取、生成和停止状态，请求失败后可重试。
 - **跟随 Obsidian 主题**：背景、文字、强调色、字体、图标和主要控件圆角随主题变化；界面支持中文和英文。
-- **继续上次对话**：可选择在本地保存历史，重启后恢复。
-
-## 界面预览
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshot-dark.png" />
-  <img src="assets/screenshot.png" width="540" alt="新版 NoteMind 侧栏：演示阅读流程、Markdown 表格、回复操作与消息输入框" />
-</picture>
-
-在 Obsidian 中使用演示对话截取，未包含私人笔记，也未发送 API 请求。预览图会随明暗模式切换，实际外观随主题变化。
+- **按笔记继续追问**：切换笔记后，只发送引用列表相同的历史问答。切回原笔记就能接着聊，也可以开启本地保存，重启后恢复对话。
 
 ## 安装
 
@@ -37,12 +49,12 @@
 ### 通过 BRAT 安装
 
 1. 安装并启用 [BRAT](https://github.com/TfTHacker/obsidian42-brat)。
-2. 选择 **Add a beta plugin**，填写 `Howzits/obsidian-ask-your-notes`。
+2. 选择 **Add a beta plugin**，填写 `haochen12/obsidian-ask-your-notes`。
 3. 如未自动启用，到 **设置 → 第三方插件** 中启用 **NoteMind**。
 
 ### 手动安装
 
-1. 从[最新 Release](https://github.com/Howzits/obsidian-ask-your-notes/releases/latest) 下载附件 `main.js`、`manifest.json` 和 `styles.css`。
+1. 从[最新 Release](https://github.com/haochen12/obsidian-ask-your-notes/releases/latest) 下载附件 `main.js`、`manifest.json` 和 `styles.css`。
 2. 在库中创建 `.obsidian/plugins/ask-your-notes/`，将三个文件放入该目录。
 3. 重新加载 Obsidian，在 **设置 → 第三方插件** 中启用插件。
 
@@ -96,7 +108,7 @@
 | 输入换行 | `Shift+Enter` |
 | 添加参考笔记 | 输入 `@` 或点击 **@** 按钮，再选择笔记 |
 | 停止回复 | 生成期间点击停止按钮 |
-| 新建对话 | 点击顶部 **+**，会清空当前对话 |
+| 新建对话 | 点击顶部的方框铅笔图标 **新建对话**，清空当前对话 |
 | 使用回复 | 点击复制或插入按钮；最近一条回复可重新生成 |
 | 覆盖当前笔记 | 点击回复旁的覆盖按钮；可通过撤销恢复原内容 |
 | 复制全部对话 | 点击顶部“复制全部对话”，以 Markdown 复制提问、回答及当前已生成的回复片段 |
@@ -125,14 +137,14 @@
 | 请求失败或超时 | 检查服务商后重试；生成请求超时为两分钟；上下文过长时可减少引用或新建对话 |
 | 新问题受到旧话题影响 | 用过 `@` 时，点击重置箭头恢复自动跟随。想在同一篇笔记上从头提问，可新建对话 |
 
-[反馈问题](https://github.com/Howzits/obsidian-ask-your-notes/issues)时，请提供 Obsidian 和插件版本、平台、服务商与模型、复现步骤和错误提示。请移除 API Key 和私人笔记内容。
+[反馈问题](https://github.com/haochen12/obsidian-ask-your-notes/issues)时，请提供 Obsidian 和插件版本、平台、服务商与模型、复现步骤和错误提示。请移除 API Key 和私人笔记内容。
 
 ## 开发说明
 
 项目使用 TypeScript 和 esbuild，不依赖前端框架。当前依赖已使用 **Node.js 22.23.4** 和 npm 验证。
 
 ```bash
-git clone https://github.com/Howzits/obsidian-ask-your-notes.git
+git clone https://github.com/haochen12/obsidian-ask-your-notes.git
 cd obsidian-ask-your-notes
 npm ci
 npm run build

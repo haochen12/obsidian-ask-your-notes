@@ -1,30 +1,35 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg" />
-    <img src="assets/logo.svg" width="112" height="112" alt="NoteMind: an N inside a chat bubble with a spark" />
+    <img src="assets/logo.svg" width="88" height="88" alt="NoteMind" />
   </picture>
 </p>
 
 <h1 align="center">NoteMind</h1>
 
 <p align="center">
-  <strong>Read, question, and develop your notes without leaving Obsidian.</strong><br />
-  Bring a note, a selected passage, or a few references into a sidebar conversation.
+  <strong>Chat with your notes in Obsidian.</strong><br />
+  Ask about a passage, compare notes, and insert the parts of a reply you want to keep.
 </p>
 
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="https://github.com/Howzits/obsidian-ask-your-notes/releases/latest">Download</a> ·
+  <a href="https://github.com/haochen12/obsidian-ask-your-notes/releases/latest">Download</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#privacy-and-data">Privacy</a> ·
-  <a href="https://github.com/Howzits/obsidian-ask-your-notes/issues">Report an issue</a>
+  <a href="https://github.com/haochen12/obsidian-ask-your-notes/issues">Report an issue</a>
 </p>
 
-Summarize a note, explain a difficult passage, compare ideas across referenced notes, or turn rough thoughts into an outline. Choose what to attach, review the references above the input, and send your question.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshot-dark.png" />
+  <img src="assets/screenshot.png" width="1040" alt="A courtyard field note in Obsidian beside NoteMind, comparing morning and afternoon seat counts from two linked notes" />
+</picture>
+
+*NoteMind 1.4.2 in Obsidian. This sample conversation compares two field notes attached with `@`. The notes and reply were written for the demo, with no API request.*
 
 The plugin connects Obsidian to an OpenAI-compatible chat API. You supply the model connection, using a provider preset or your own endpoint. It does not automatically search or index your entire vault.
 
-> This README describes the current source. Check the [release notes](https://github.com/Howzits/obsidian-ask-your-notes/releases) for features available in your installed version.
+> This README describes the current source. Check the [release notes](https://github.com/haochen12/obsidian-ask-your-notes/releases) for features available in your installed version.
 
 ## Features
 
@@ -33,16 +38,7 @@ The plugin connects Obsidian to an OpenAI-compatible chat API. You supply the mo
 - **Replies you can use.** Render Markdown, tables, code, and math. Copy a reply, insert it at the note editor's selection or cursor, or regenerate the latest answer.
 - **Visible request status.** See when notes are being read or a reply is generating. Stop generation or retry after a failed request.
 - **Fits your workspace.** Colors, fonts, icons, and main control radii follow Obsidian's theme. English and Chinese interfaces are included.
-- **Optional local history.** Resume the last conversation after restarting Obsidian.
-
-## Preview
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshot-dark.png" />
-  <img src="assets/screenshot.png" width="540" alt="NoteMind sidebar showing a demo reading workflow, a Markdown table, reply actions, and the message input" />
-</picture>
-
-Captured in Obsidian using a demo conversation, with no private notes or API requests. The preview follows your light or dark mode; appearance varies by theme.
+- **Follow-ups by note.** Switch notes without sending unrelated exchanges. Return to the same references to pick up the discussion, and optionally restore the chat after a restart.
 
 ## Installation
 
@@ -53,12 +49,12 @@ Alternatively, use BRAT or install a release manually.
 ### BRAT
 
 1. Install and enable [BRAT](https://github.com/TfTHacker/obsidian42-brat).
-2. Choose **Add a beta plugin** and enter `Howzits/obsidian-ask-your-notes`.
+2. Choose **Add a beta plugin** and enter `haochen12/obsidian-ask-your-notes`.
 3. Enable **NoteMind** under **Settings → Community plugins** if needed.
 
 ### Manual installation
 
-1. Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/Howzits/obsidian-ask-your-notes/releases/latest).
+1. Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/haochen12/obsidian-ask-your-notes/releases/latest).
 2. Create `<vault>/.obsidian/plugins/ask-your-notes/` and place all three files there.
 3. Reload Obsidian and enable **NoteMind** under **Settings → Community plugins**.
 
@@ -112,7 +108,7 @@ The sidebar keeps the full conversation. Sending or regenerating a reply include
 | New line | `Shift+Enter` |
 | Add a note | Type `@` or select the **@** button, then choose a note |
 | Stop a reply | Select the stop button while generating |
-| Start fresh | Select **+** in the header; this clears the current conversation |
+| Start fresh | Select **New chat** (the square and pencil icon) in the header to clear the conversation |
 | Reuse a reply | Select copy or insert; regenerate is available for the latest reply |
 | Replace the active note | Select the reply's replace-note button; Undo restores the previous note content |
 | Copy everything | Select **Copy entire conversation** in the header; includes questions, answers, and a currently streaming partial reply as Markdown |
@@ -141,14 +137,14 @@ Answers and generated note links can be inaccurate. Check the source before rely
 | Request fails or times out | Check the provider and retry. Generation times out after two minutes. Reduce references or start a new chat for context-limit errors. |
 | An old topic affects a new question | Reset manual `@` references to follow the active note. Start a new chat to clear earlier exchanges on the same note. |
 
-For [bug reports](https://github.com/Howzits/obsidian-ask-your-notes/issues), include the Obsidian and plugin versions, platform, provider/model, reproduction steps, and error message. Remove API keys and private note content.
+For [bug reports](https://github.com/haochen12/obsidian-ask-your-notes/issues), include the Obsidian and plugin versions, platform, provider/model, reproduction steps, and error message. Remove API keys and private note content.
 
 ## Development
 
 Built with TypeScript and esbuild, without a UI framework. The current dependencies have been tested with **Node.js 22.23.4** and npm.
 
 ```bash
-git clone https://github.com/Howzits/obsidian-ask-your-notes.git
+git clone https://github.com/haochen12/obsidian-ask-your-notes.git
 cd obsidian-ask-your-notes
 npm ci
 npm run build
